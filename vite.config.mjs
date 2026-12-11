@@ -5,6 +5,12 @@ import tailwindcss from "@tailwindcss/vite"; // Import the new Tailwind CSS Vite
 // https://vitejs.dev/config/
 export default defineConfig({
   base: '',
+  server: {
+    proxy: {
+      '/api': 'http://127.0.0.1:3001',
+      '/auth': 'http://127.0.0.1:3001',
+    },
+  },
   plugins: [
     react(),
     tailwindcss(), // Add the Tailwind CSS Vite plugin
@@ -17,3 +23,4 @@ export default defineConfig({
     environment: 'jsdom',
   },
 })
+

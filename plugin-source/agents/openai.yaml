@@ -1,0 +1,7 @@
+interface:
+  display_name: "Tra Cứu Cửa Hàng"
+  short_description: "Đối chiếu cửa hàng công khai"
+  default_prompt: "Tra cứu cửa hàng [tên] tại [khu vực], đối chiếu nguồn công khai và bản đồ, tổng hợp đánh giá ẩn danh."
+policy:
+  allow_implicit_invocation: true
+
