@@ -1,12 +1,13 @@
 {
-  "name": "task-dashboard",
-  "version": "0.1.0",
+  "name": "store-research-control-room",
+  "version": "0.2.0",
   "private": true,
   "dependencies": {
     "@headlessui/react": "^2.2.9",
     "@heroicons/react": "^2.2.0",
     "@tailwindcss/postcss": "^4.1.18",
     "@tailwindcss/vite": "^4.1.18",
+    "express": "^5.3.0",
     "framer-motion": "^12.23.9",
     "postcss": "^8.5.6",
     "react": "^19.1.0",
@@ -19,16 +20,15 @@
     "@adobe/css-tools": "^4.3.1"
   },
   "scripts": {
-    "start": "BROWSER=none WDS_SOCKET_PORT=0 vite --port 3000",
-    "start:hydrated": "VITE_ENABLE_DATA_HYDRATION=true BROWSER=none WDS_SOCKET_PORT=0 vite --port 3000",
+    "start": "node server/index.js",
+    "dev": "vite --port 3000",
+    "dev:api": "node server/dev.js",
     "build": "vite build",
-    "build:hydrated": "VITE_ENABLE_DATA_HYDRATION=true vite build",
-    "build:clean": "VITE_ENABLE_DATA_HYDRATION=false vite build",
     "preview": "vite preview",
-    "preview:hydrated": "VITE_ENABLE_DATA_HYDRATION=true vite preview",
-    "test": "vitest run",
-    "build:css": "tailwindcss build src/index.css -o src/output.css",
-    "watch:css": "tailwindcss -i src/index.css -o src/output.css --watch"
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "eslintConfig": {
     "extends": [
@@ -57,6 +57,7 @@
     "jsdom": "^26.1.0",
     "msw": "^2.12.9",
     "vite": "^7.3.1",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2"
   }
 }
+

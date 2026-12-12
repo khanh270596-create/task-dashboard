@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tra-cuu-cua-hang-cong-khai",
+  "version": "0.1.0",
+  "description": "Tra cứu và đối chiếu thông tin công khai của cửa hàng, hộ kinh doanh; ghi nguồn, mức độ tin cậy và điểm chưa khớp.",
+  "keywords": ["cửa hàng", "địa chỉ", "đánh giá", "nguồn công khai", "đối chiếu"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Tra Cứu Cửa Hàng",
+        "shortDescription": "Đối chiếu cửa hàng công khai",
+        "longDescription": "Tra cứu thông tin công khai về cửa hàng và hộ kinh doanh, đối chiếu trang chính thức, bài đăng công khai và bản đồ; tổng hợp chủ đề đánh giá ẩn danh, kèm liên kết nguồn và mức độ tin cậy.",
+        "category": "Productivity",
+        "capabilities": [],
+        "brandColor": "#176B6B",
+        "defaultPrompt": "Tra cứu cửa hàng [tên] tại [khu vực]. Đối chiếu thông tin công khai, bản đồ và đánh giá; ghi nguồn, độ tin cậy và điểm chưa khớp."
+      }
+    }
+  }
+}
+

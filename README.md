@@ -1,105 +1,49 @@
-# Task Dashboard
+# Tra Cứu Cửa Hàng — không gian dự án
 
-A task management application that allows users to create, organize, and filter tasks using a modern, responsive UI built with React.
+Dashboard theo dõi dự án plugin Tra Cứu Cửa Hàng, dùng GitHub Issues làm nguồn công việc chính.
 
-> **Note:** This application is intended for demonstration purposes only and is not meant for production use.
+## Hai khu vực
 
-## Features
+- /status: trang công khai chỉ hiển thị tiến độ khái quát đã duyệt từ data/public-status.json. Không tải Issues, bình luận, mã nguồn hay thông tin cửa hàng.
+- /admin: khu vực quản trị yêu cầu đăng nhập GitHub OAuth và tài khoản nằm trong GITHUB_ADMIN_LOGINS. Sau đăng nhập, có thể xem, tạo và đóng/mở GitHub Issues qua API phía máy chủ.
 
-- **Task Management**: Create, complete, and delete tasks
-- **Task Tags**: Organize tasks with customizable tags
-- **Task Lists**: Create multiple lists with custom filters
-- **List Filters**: Filter tasks by tags or completion status
-- **Animations**: Smooth transitions and animations using Framer Motion
-- **Responsive Design**: Works on desktop and mobile devices
+Agent API, tự hợp nhất mã và tự phát hành plugin đều tắt trong v1. Không có khóa OpenAI trong ứng dụng. Plugin chỉ được cập nhật thủ công trong Plugin Creator sau khi người dùng xem xét PR.
 
-## Technology Stack
+## Chạy trên máy cá nhân
 
-- **React**: Modern React with functional components and hooks
-- **Tailwind CSS**: Utility-first CSS framework for styling
-- **Framer Motion**: Animation library for React
-- **Vite**: Fast, modern build tool and development server
-- **Vitest**: Testing framework compatible with Vite
+Yêu cầu Node.js 20 trở lên.
 
-## Getting Started
+    npm ci
+    npm run dev:api
 
-### Prerequisites
+Mở một terminal thứ hai và chạy:
 
-- Node.js (v18+)
-- npm (v10+)
+    npm run dev
 
-### Installation
+Giao diện chạy ở http://localhost:3000; máy chủ API phát triển chạy ở cổng 3001. Để đăng nhập OAuth trên máy cá nhân, dùng một OAuth App riêng với callback URL http://localhost:3000/auth/github/callback. Cấu hình trong .env cục bộ.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/task-dashboard.git
-   cd task-dashboard
-   ```
+Để chạy bản dựng như trên Render, sao chép .env.example thành .env, điền cấu hình GitHub rồi chạy:
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+    npm run build
+    npm start
 
-3. Start the development server:
-   ```bash
-   npm start
-   ```
+Không đưa .env, OAuth secret, GitHub token hay session secret vào GitHub. Xem hướng dẫn chi tiết trong docs/deployment-and-permissions.md.
 
-4. Open [http://localhost:3000](http://localhost:3000) to view the app
+## Cấu hình GitHub Issues
 
-### Available Scripts
+Máy chủ cần một fine-grained personal access token chỉ giới hạn ở kho này, với quyền Issues: Read and write và Metadata: Read-only. OAuth chỉ dùng để xác minh người đăng nhập; quyền thực hiện các thao tác Issue luôn nằm phía máy chủ. Mỗi lần ghi đều yêu cầu cùng nguồn trang, và danh sách tài khoản quản trị phải được cấu hình rõ ràng.
 
-- `npm start` - Start the development server
-- `npm start:hydrated` - Start the development server with data hydration enabled
-- `npm run build` - Build for production
-- `npm run build:hydrated` - Build for production with data hydration enabled
-- `npm run build:clean` - Build for production with data hydration explicitly disabled
-- `npm run preview` - Preview the production build locally
-- `npm run preview:hydrated` - Preview the production build with data hydration enabled
-- `npm test` - Run tests with Vitest
+Không dùng quyền tài khoản rộng hoặc token có quyền quản trị kho. Bảng điều khiển không thể xem hay hợp nhất PR.
 
-### Data Hydration
+## Render
 
-The application supports pre-populating the app with sample data through an optional hydration process:
+render.yaml mô tả một dịch vụ web gói miễn phí, kiểm tra tình trạng tại /healthz và tắt tự triển khai. Chưa có dịch vụ nào được triển khai bởi mã trong kho này. Hãy cấu hình secrets, xác nhận URL callback và triển khai thủ công sau khi xem xét PR.
 
-- Sample data is defined in `src/data/initialData.json`
-- Hydration can be enabled/disabled using the `VITE_ENABLE_DATA_HYDRATION` environment variable
-- Use the convenience scripts for development with hydration:
-  - `npm run start:hydrated` - Development with sample data
-  - `npm run build:hydrated` - Production build with sample data
-  - `npm run build:clean` - Production build without sample data
-- GitHub Actions deployment automatically enables hydration for the production build
+## Mã nguồn plugin
 
-## Architecture
+Thư mục plugin-source chứa manifest và hướng dẫn plugin đã loại bỏ metadata tác giả riêng tư. Mã nguồn này được đóng gói trong PR để xem xét; đây chưa phải bản cập nhật đã phát hành trong ChatGPT.
 
-### State Management
+## Hướng dẫn quyền và triển khai
 
-The application uses React Context for state management:
+Xem docs/deployment-and-permissions.md trước khi kết nối tài khoản hoặc đưa dịch vụ lên mạng.
 
-- **TaskContext**: Manages tasks state and operations (add, toggle, delete)
-- **TagContext**: Manages tags and their relationships with tasks
-- **ListContext**: Manages task lists and filtering logic
-
-### UI Components
-
-The application features several key components:
-- **TaskList**: Renders a list of tasks
-- **TaskItem**: Renders an individual task
-- **TaskBoard**: Manages multiple task lists
-- **TagManager**: Interface for creating and managing tags
-- **GlobalTaskForm**: Form for creating new tasks
-- **ListAddTask**: Form for adding tasks to specific lists
-- **TaskListConfig**: Interface for configuring task lists
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

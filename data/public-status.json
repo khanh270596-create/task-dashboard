@@ -1,0 +1,52 @@
+{
+  "phase": "Mã nguồn đang chờ xem xét",
+  "headline": "Dashboard riêng đã sẵn sàng cho vòng PR",
+  "summary": "Trang này chỉ đăng tiến độ khái quát đã duyệt. Danh sách công việc, đăng nhập và thao tác quản trị được giới hạn ở khu vực riêng.",
+  "updatedLabel": "bản xem xét hiện tại",
+  "progressLabel": "Chờ xem xét mã · agent đang tắt",
+  "milestones": [
+    {
+      "title": "Chốt phạm vi và nguyên tắc riêng tư",
+      "description": "Chỉ tra cứu nguồn doanh nghiệp công khai theo yêu cầu; không thu thập hồ sơ cá nhân hoặc chạy nền.",
+      "done": true
+    },
+    {
+      "title": "Xây dựng dashboard và khu vực quản trị",
+      "description": "Trang trạng thái công khai tách khỏi phần quản trị GitHub Issues; mọi thao tác quản trị cần đăng nhập được cho phép.",
+      "done": true
+    },
+    {
+      "title": "Người sở hữu cấu hình dịch vụ",
+      "description": "Cấu hình riêng sau khi chủ tài khoản xem xét mã và thêm quyền cần thiết trong từng dịch vụ.",
+      "current": true
+    },
+    {
+      "title": "Xem xét PR và phát hành plugin thủ công",
+      "description": "Chỉ cập nhật plugin qua Plugin Creator sau khi người dùng xem xét và chấp thuận."
+    }
+  ],
+  "guardrails": [
+    {
+      "title": "Trang công khai tối giản",
+      "description": "Không hiển thị tiêu đề Issue, nhận xét, mã nguồn hoặc dữ liệu cửa hàng.",
+      "state": "Chỉ tóm tắt đã duyệt",
+      "icon": "shield",
+      "kind": ""
+    },
+    {
+      "title": "Tài khoản quản trị riêng",
+      "description": "GitHub OAuth và danh sách đăng nhập được phép kiểm tra ở máy chủ.",
+      "state": "Cần cấu hình",
+      "icon": "lock",
+      "kind": "purple"
+    },
+    {
+      "title": "Agent và phát hành",
+      "description": "Không gọi Agent API; không tự hợp nhất hoặc tự phát hành plugin.",
+      "state": "Tắt trong v1",
+      "icon": "clock",
+      "kind": "gray"
+    }
+  ]
+}
+

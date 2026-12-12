@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: tra-cuu-cua-hang-dashboard
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: REPO_FULL_NAME
+        value: khanh270596-create/task-dashboard
+      - key: SESSION_SECRET
+        generateValue: true
+
