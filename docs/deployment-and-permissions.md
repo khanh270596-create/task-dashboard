@@ -28,17 +28,23 @@ Máy chủ kiểm tra tài khoản đã đăng nhập có nằm trong GITHUB_ADM
 
 ## 3. Chuẩn bị dịch vụ Render
 
-Chỉ người sở hữu tài khoản Render mới kết nối repo công khai này. Tạo Web Service từ repo task-dashboard và dùng render.yaml. Gói được khai báo là free, auto deploy bị tắt và không có worker chạy nền.
+Chỉ người sở hữu tài khoản Render mới kết nối repo công khai này. Sau khi PR được hợp nhất, mở Blueprint từ repo task-dashboard và dùng render.yaml. Blueprint tạo dịch vụ Web gói free, tắt auto deploy và chỉ tạo biến SESSION_SECRET ngẫu nhiên. Lần triển khai đầu chỉ phục vụ trang trạng thái công khai; khu vực quản trị chưa hoạt động.
 
-Sau khi Render tạo tên dịch vụ, đặt các biến môi trường:
+Mình để các biến OAuth và GitHub token ngoài Blueprint để bạn nhập sau khi Render cấp URL thật cho dịch vụ. Render chỉ hỏi giá trị sync: false ở lần tạo Blueprint đầu; các biến bị bỏ khỏi Blueprint được giữ nguyên trong cấu hình dịch vụ khi đồng bộ sau. Xem [tài liệu biến môi trường hiện hành của Render](https://render.com/docs/configure-environment-variables#sync-false).
 
-- PUBLIC_BASE_URL: địa chỉ HTTPS thật của dịch vụ.
+Sau khi lần triển khai đầu tạo ra URL HTTPS, tạo GitHub OAuth App với Homepage URL bằng URL đó và callback URL theo mẫu:
+
+    https://TEN-DICH-VU.onrender.com/auth/github/callback
+
+Sau đó mở Render → dịch vụ → Environment, thêm các biến sau, lưu thay đổi và chọn triển khai thủ công:
+
+- PUBLIC_BASE_URL: địa chỉ HTTPS thật của dịch vụ, không có dấu / cuối.
 - GITHUB_CALLBACK_URL: URL callback ở bước OAuth.
 - GITHUB_CLIENT_ID và GITHUB_CLIENT_SECRET: thông tin của OAuth App.
 - GITHUB_ADMIN_LOGINS: các username quản trị đã được người sở hữu duyệt.
 - GITHUB_ISSUES_TOKEN: fine-grained token giới hạn ở đúng kho.
-- SESSION_SECRET: chuỗi ngẫu nhiên dài tối thiểu 32 ký tự; giữ trong kho secret của Render.
-- REPO_FULL_NAME: khanh270596-create/task-dashboard.
+
+SESSION_SECRET được Render tự tạo qua Blueprint; không cần nhập lại.
 
 Render có thể tự tạo SESSION_SECRET theo Blueprint. Không ghi secret vào render.yaml, GitHub Issues, Notion hoặc mã frontend. Chỉ triển khai thủ công sau khi xem xét PR. Chế độ free có giới hạn vận hành và có thể tạm ngủ khi không hoạt động; người sở hữu cần kiểm tra điều kiện hiện hành trong Render trước khi đưa vào dùng.
 

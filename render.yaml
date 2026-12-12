@@ -6,7 +6,7 @@ services:
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /healthz
-    autoDeploy: false
+    autoDeployTrigger: 'off'
     envVars:
       - key: NODE_ENV
         value: production
@@ -14,16 +14,4 @@ services:
         value: khanh270596-create/task-dashboard
       - key: SESSION_SECRET
         generateValue: true
-      - key: PUBLIC_BASE_URL
-        sync: false
-      - key: GITHUB_CLIENT_ID
-        sync: false
-      - key: GITHUB_CLIENT_SECRET
-        sync: false
-      - key: GITHUB_CALLBACK_URL
-        sync: false
-      - key: GITHUB_ADMIN_LOGINS
-        sync: false
-      - key: GITHUB_ISSUES_TOKEN
-        sync: false
 
